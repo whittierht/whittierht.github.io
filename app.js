@@ -243,7 +243,8 @@
 
   /* ------------------------------------------------------ contact form */
   /* Posts in the background so the visitor stays on the page. With JS off
-     the form submits normally and the endpoint handles the redirect. */
+     the form submits normally and contact-form.gs answers with a line of text.
+     Only its { ok: true } reply counts as sent. */
   var form = document.getElementById('contactForm');
   var note = document.getElementById('formNote');
   if (form && note && window.fetch) {
@@ -253,18 +254,32 @@
       btn.disabled = true;
       note.className = 'f-note';
       note.textContent = 'Sending...';
+      var data = new FormData(form);
+      data.append('js', '1');
       fetch(form.action, {
         method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' }
+        body: new URLSearchParams(data)
       }).then(function (r) {
-        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      }).then(function (reply) {
+        if (reply.ok !== true) throw new Error('not sent');
         form.reset();
         note.className = 'f-note ok';
         note.textContent = 'Sent. Thanks for writing.';
-      }).catch(function () {
+      }).catch(function (err) {
+        if (window.console) console.error('Contact form:', err);
+        /* What they typed stays in the form, and the link carries it into
+           their own email app. */
+        var to = form.getAttribute('data-to');
+        var site = data.get('website');
+        var mail = document.createElement('a');
+        mail.textContent = to;
+        mail.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Message from ' + data.get('name')) +
+          '&body=' + encodeURIComponent(data.get('message') + (site ? '\n\n' + site : ''));
         note.className = 'f-note bad';
-        note.textContent = "That didn't go through. Email whittierht@gmail.com instead.";
+        note.textContent = "That didn't go through. Email it to ";
+        note.appendChild(mail);
+        note.appendChild(document.createTextNode(' instead.'));
       }).then(function () { btn.disabled = false; });
     });
   }

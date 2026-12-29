@@ -1,4 +1,6 @@
-import { EMAIL, LINKEDIN, WHERE, face } from '../lib.mjs';
+import { EMAIL, FORM_URL, LINKEDIN, WHERE, face } from '../lib.mjs';
+
+if (!FORM_URL) console.warn('FORM_URL in src/lib.mjs is empty, so the contact form cannot send. Do not publish.');
 
 const faq = [
   ["I don't have a website at all. Can you start from scratch?", "Yes, and that's the easiest kind of job. There's nothing to move and no old links to keep. We plan the pages around what you sell."],
@@ -25,10 +27,7 @@ export default {
     <h1 class="reveal" id="contact-h">${face}Tell me about<br>your project</h1>
 
     <div class="contact-grid">
-      <form class="form form--rows reveal" id="contactForm" action="https://formsubmit.co/${EMAIL}" method="POST">
-        <input type="hidden" name="_subject" value="New message from the portfolio">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
+      <form class="form form--rows reveal" id="contactForm" action="${FORM_URL}" method="POST" data-to="${EMAIL}">
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
 
         <div class="f-field">
@@ -46,7 +45,7 @@ export default {
         <div class="f-field">
           <span class="f-num" aria-hidden="true">03</span>
           <label for="f-url">Do you have a website already? <span>optional</span></label>
-          <input id="f-url" name="website" type="url" inputmode="url" placeholder="https://" autocomplete="url">
+          <input id="f-url" name="website" type="text" inputmode="url" placeholder="yoursite.com" autocomplete="url" autocapitalize="off" spellcheck="false">
         </div>
 
         <div class="f-field">

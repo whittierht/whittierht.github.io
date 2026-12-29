@@ -6,9 +6,11 @@ import { fileURLToPath } from 'node:url';
 export const ROOT = fileURLToPath(new URL('..', import.meta.url));
 export const SITE = 'https://hyrumwhittier.com';
 export const EMAIL = 'whittierht@gmail.com';
+// the /exec address of the contact-form.gs deployment
+export const FORM_URL = 'https://script.google.com/macros/s/AKfycbywrpsx9y1JTjkBfSCpaYK4MICDDDsSuUGgMGB9AcnXUrGSVgwo6RNCT_XXIKSH-48xJQ/exec';
 export const LINKEDIN = 'https://www.linkedin.com/in/hyrum-whittier/';
 export const WHERE = 'Utah and Idaho';
-export const VERSION = '7.0';
+export const VERSION = '7.1';
 
 const IMG = join(ROOT, 'images');
 

@@ -12,6 +12,7 @@ src/projects.mjs    the project list, in order, which is the Work list on the ho
 src/pages/*.mjs     one file per page
 styles.css          everything visual
 app.js              clock, phone menu, reveals, hover preview, round buttons, button fill, clips, form
+contact-form.gs     the contact form sender, a Google Apps Script in my Google account (setup is in its comments)
 images/             WebP screenshots at two widths, portrait, photos, share card
 video/              b6-hero.mp4, the clip that plays in the Bravo 6 window
 favicon.svg
